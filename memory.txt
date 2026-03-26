@@ -1,0 +1,28 @@
+# Memory Address Ranges Configuration
+# Format: region_name : 'start_address-end_address'
+# Addresses should be in hexadecimal format (0x prefix)
+# Lines starting with # are ignored
+
+[REGIONS]
+# Format: region_name : extract_address_range | compare_file_start_address
+# Extract from extract_address_range in REPLACER file
+# Save extracted data at compare_file_start_address (from reference file)
+# Compare with reference file
+hsm            : 0xA0180000-0xA01E7FFF | 0x80180000
+S1             : 0xA0110000-0xA012FFFF | 0xA0048000
+S6             : 0xA0100000-0xA010FFFF | 0xA0058000
+
+[FILES]
+# Specify the main file to be divided
+main_file : REPLACER-AT063909-S0-Z0310502-HGW063856BA00_PV00BA00_1280123_BV00BA00_1280121.hex
+
+# Specify comparison files for each region
+# Format: region_name_file = path/to/reference_file.hex
+hsm_file       : vHsmPackage_For_BootReplacer_GW063856_BA00.hex
+S1_file        : ASY-GW063856-S1-V00BA00_1280121-JTAGImage.hex
+S6_file        : ASY-GW063856-S6-V00BA00_1280123.hex
+
+[OUTPUT]
+# Output file for comparison results
+report_file : comparison_report.txt
+extract_dir : extracted_hex_files
